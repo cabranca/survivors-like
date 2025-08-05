@@ -1,15 +1,24 @@
 #include <Cabrankengine.h>
 
+#include "Level.h"
+#include "PlayerSystem.h"
+
 namespace survivors_like {
 
 	class SurvivorsLike : public cabrankengine::Application {
 	public:
 		SurvivorsLike() {
+			m_EntityManager = std::make_shared<cabrankengine::EntityManager>();
 
+			pushLayer(new Level(m_EntityManager));
+			pushLayer(new PlayerSystem(m_EntityManager));
 		}
 		~SurvivorsLike() {
 
 		}
+
+	private:
+		std::shared_ptr<cabrankengine::EntityManager> m_EntityManager;
 	};
 }
 

@@ -2,11 +2,10 @@
 
 #include <Cabrankengine/Core/Input.h>
 #include <Cabrankengine/Core/Logger.h>
-#include <Cabrankengine/ECS/EntityManager.h>
-#include <Cabrankengine/ECS/Entity.h>
 
 namespace survivors_like {
-	PlayerSystem::PlayerSystem() : Layer("PlayerSystem") {
+	PlayerSystem::PlayerSystem(const std::shared_ptr<cabrankengine::EntityManager>& entityManager) 
+		: Layer("PlayerSystem"), m_EntityManager(entityManager) {
 		CE_INFO("Creating PlayerSystem");
 
 		m_PlayerEntity = m_EntityManager->addEntity();
@@ -27,8 +26,6 @@ namespace survivors_like {
 		Tal vez con lo rápido que corre el programa ni es notorio. Voy por el Input polling.
 	*/
 	void PlayerSystem::onUpdate(cabrankengine::Timestep delta) {
-		CE_INFO("PlayerSystem onUpdate");
-
 		auto& movement = m_PlayerEntity->getComponent<cabrankengine::CLinearMovement>();
 		movement.direction = glm::vec3(0.f); // Reset direction each frame
 		if (cabrankengine::Input::isKeyPressed(cabrankengine::Key::W))
