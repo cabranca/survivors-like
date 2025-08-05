@@ -5,6 +5,7 @@
 namespace cabrankengine
 {
 	// TODO: Convert this to a struct without a base. Check the "has" inside EntityManager.
+	// TODO: How to make this extensible by the user?
 	class Component
 	{
 	public:
@@ -46,5 +47,13 @@ namespace cabrankengine
 
 		CLinearMovement() : direction(0.f), speed(0.f) {}
 		CLinearMovement(const glm::vec3& dir, float s) : direction(dir), speed(s) {}
+	};
+
+	class CMouseAim : public Component {
+	public:
+		glm::vec2 aimPosition; // Position where the mouse is aiming
+
+		CMouseAim() : aimPosition(0.f) {}
+		CMouseAim(const glm::vec2& aimPos) : aimPosition(aimPos) {}
 	};
 }
