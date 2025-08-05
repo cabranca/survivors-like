@@ -41,9 +41,10 @@ namespace cabrankengine
 	class CLinearMovement : public Component
 	{
 	public:
-		glm::vec2 direction;
+		glm::vec3 direction;
 		float speed;
-		CLinearMovement() : direction(0.f, 0.f), speed(0.f) {}
-		CLinearMovement(const glm::vec2& dir, float s) : direction(dir), speed(s) {}
+
+		CLinearMovement() : direction(0.f), speed(0.f) {}
+		CLinearMovement(const glm::vec3& dir, float s) : direction(dir), speed(s) {}
 	};
 }
