@@ -20,7 +20,7 @@ namespace cabrankengine
 		glm::vec3 rotation;
 		glm::vec3 scale;
 
-		CTransform() : position(), rotation(), scale(0.f) {}
+		CTransform() : position(0.f), rotation(0.f), scale(1.f) {}
 
 		CTransform(const glm::vec3& p, const glm::vec3& r, const glm::vec3& s)
 			: position(p), rotation(r), scale(s) {}
