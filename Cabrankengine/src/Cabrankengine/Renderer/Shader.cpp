@@ -130,4 +130,13 @@ namespace cabrankengine {
 		}
 		glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(matrix));
 	}
+
+	void Shader::uploadUniformFloat4(const std::string& name, const glm::vec4& vector) {
+		GLint location = glGetUniformLocation(m_RendererId, name.c_str());
+		if (location == -1) {
+			CE_CORE_ERRROR("Uniform 'u_Color' not found in shader!");
+			return;
+		}
+		glUniform4f(location, vector.x, vector.y, vector.z, vector.w);
+	}
 }
