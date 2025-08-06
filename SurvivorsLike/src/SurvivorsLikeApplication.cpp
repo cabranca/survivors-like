@@ -2,6 +2,7 @@
 
 #include "Level.h"
 #include "PlayerSystem.h"
+#include "RenderSystem.h"
 
 namespace survivors_like {
 
@@ -12,6 +13,7 @@ namespace survivors_like {
 
 			pushLayer(new Level(m_EntityManager));
 			pushLayer(new PlayerSystem(m_EntityManager));
+			pushLayer(new RenderSystem(m_EntityManager));
 		}
 		~SurvivorsLike() {
 
