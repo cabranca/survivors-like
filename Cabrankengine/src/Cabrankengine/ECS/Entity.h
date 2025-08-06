@@ -9,7 +9,7 @@ namespace cabrankengine
 		CPlayer,
 		CTransform,
 		CBoundingBox,
-		CLinearMovement,
+		CLinearVelocity,
 		CMouseAim,
 		CColor
 	> ComponentTuple;
