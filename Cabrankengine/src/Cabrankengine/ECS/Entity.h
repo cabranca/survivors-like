@@ -10,7 +10,8 @@ namespace cabrankengine
 		CTransform,
 		CBoundingBox,
 		CLinearMovement,
-		CMouseAim
+		CMouseAim,
+		CColor
 	> ComponentTuple;
 
 	class Entity

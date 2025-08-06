@@ -56,4 +56,12 @@ namespace cabrankengine
 		CMouseAim() : aimPosition(0.f) {}
 		CMouseAim(const glm::vec2& aimPos) : aimPosition(aimPos) {}
 	};
+
+	class CColor : public Component {
+	public:
+		glm::vec4 RGBA;
+		
+		CColor() : RGBA(1.f) {}
+		CColor(const glm::vec4& c) : RGBA(c) {}
+	};
 }
