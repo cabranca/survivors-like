@@ -1,8 +1,8 @@
 #include "PlayerSystem.h"
-#include "glm/geometric.hpp"
 
 #include <Cabrankengine/Core/Input.h>
 #include <Cabrankengine/Core/Logger.h>
+#include "glm/geometric.hpp"
 
 using namespace cabrankengine;
 
