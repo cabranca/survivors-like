@@ -1,4 +1,5 @@
 #include "PlayerSystem.h"
+#include "glm/geometric.hpp"
 
 #include <Cabrankengine/Core/Input.h>
 #include <Cabrankengine/Core/Logger.h>
@@ -22,16 +23,16 @@ namespace survivors_like {
 	}
 
 	void PlayerSystem::onUpdate(Timestep delta) {
-		auto& movement = m_PlayerEntity->getComponent<CLinearVelocity>();
-		movement.direction = glm::vec3(0.f); // Reset direction each frame
+		auto& velocity = m_PlayerEntity->getComponent<CLinearVelocity>();
+		velocity.direction = glm::vec3(0.f); // Reset direction each frame
 		if (Input::isKeyPressed(Key::W))
-			movement.direction.y -= 1.f;
+			velocity.direction.y -= 1.f;
 		else if (Input::isKeyPressed(Key::S))
-			movement.direction.y += 1.f;
+			velocity.direction.y += 1.f;
 		if (Input::isKeyPressed(Key::A))
-			movement.direction.x -= 1.f;
+			velocity.direction.x -= 1.f;
 		else if (Input::isKeyPressed(Key::D))
-			movement.direction.x += 1.f;
+			velocity.direction.x += 1.f;
 
 		auto [mouseX, mouseY] = Input::getMousePosition();
 		auto& aim = m_PlayerEntity->getComponent<CMouseAim>();
