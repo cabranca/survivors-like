@@ -3,11 +3,13 @@
 #include <Cabrankengine/Renderer/Renderer.h>
 
 using namespace cabrankengine;
+using namespace glm;
 
 namespace survivors_like {
 
+	// TODO: get window size from the application
 	RenderSystem::RenderSystem(const std::shared_ptr<EntityManager>& entityManager) 
-		: m_EntityManager(entityManager), m_Camera(-1.6f, 1.6f, -0.9f, 0.9f) {
+		: m_EntityManager(entityManager), m_Camera(0.f, 1600.f, 900.f, 0.f) {
 		CE_INFO("Creating Render System");
 		m_SquareVA.reset(VertexArray::create());
 
@@ -70,9 +72,7 @@ namespace survivors_like {
 		RenderCommand::setClearColor({ 0.1f, 0.1f, 0.1f, 1.f });
 		RenderCommand::clear();
 
-		m_Camera.setPosition(glm::vec3(0.f)); // TODO: replace with camera position.
-		m_Camera.setRotation(0.f);
-		Renderer::beginScene(m_Camera);
+		Renderer::beginScene(m_Camera); // TODO: replace with camera position.
 
 		for (const auto& entity : m_EntityManager->getEntities()) {
 			if (!entity->hasComponent<CTransform>() || !entity->hasComponent<CColor>())
@@ -81,8 +81,7 @@ namespace survivors_like {
 			auto& transform = entity->getComponent<CTransform>();
 			auto& color = entity->getComponent<CColor>();
 
-			glm::mat4 scale = glm::scale(glm::mat4(1.f), transform.scale);
-			glm::mat4 squareTransform = glm::translate(glm::mat4(1.f), transform.position) * scale;
+			auto squareTransform = scale(translate(mat4(1.f), transform.position), transform.scale);
 			Renderer::submit(m_Shader, m_SquareVA, squareTransform, color.RGBA);
 		}
 		Renderer::endScene();
