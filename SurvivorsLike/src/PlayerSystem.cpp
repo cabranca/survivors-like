@@ -17,6 +17,7 @@ namespace survivors_like {
 		m_PlayerEntity->addComponent<CTransform>(glm::vec3(), glm::vec3(), glm::vec3(50.f));
 		m_PlayerEntity->addComponent<CLinearVelocity>(glm::vec3(0.f), 100.f);
 		m_PlayerEntity->addComponent<CMouseAim>();
+		m_PlayerEntity->addComponent<CCollisionBox>(glm::vec3(50.f));
 		m_PlayerEntity->addComponent<CColor>(glm::vec4(0.f, 0.5f, 0.5f, 1.f));
 
 		CE_INFO("PlayerSystem Created");
