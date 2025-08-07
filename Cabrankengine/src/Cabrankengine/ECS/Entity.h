@@ -9,7 +9,7 @@ namespace cabrankengine
 		CPlayer,
 		CEnemy,
 		CTransform,
-		CBoundingBox,
+		CCollisionBox,
 		CLinearVelocity,
 		CMouseAim,
 		CColor

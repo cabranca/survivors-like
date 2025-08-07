@@ -28,16 +28,16 @@ namespace cabrankengine
 			: position(p), rotation(r), scale(s) {}
 	};
 
-	class CBoundingBox : public Component
+	class CCollisionBox : public Component
 	{
 	public:
-		glm::vec2 size;
-		glm::vec2 halfSize;
+		glm::vec3 size;
+		glm::vec3 halfSize;
 
-		CBoundingBox() : size(1.f, 1.f), halfSize(0.5f, 0.5f) {}
+		CCollisionBox() : size(1.f), halfSize(0.5f) {}
 
-		CBoundingBox(const glm::vec2& s)
-			: size(s), halfSize(s.x / 2, s.y / 2) {}
+		CCollisionBox(const glm::vec3& s)
+			: size(s), halfSize(s.x / 2.f, s.y / 2.f, s.z / 2.f) {}
 	};
 
 	class CLinearVelocity : public Component
