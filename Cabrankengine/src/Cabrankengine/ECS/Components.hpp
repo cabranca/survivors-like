@@ -13,6 +13,7 @@ namespace cabrankengine
 	};
 
 	class CPlayer : public Component {};
+	class CEnemy : public Component {};
 
 	class CTransform : public Component
 	{

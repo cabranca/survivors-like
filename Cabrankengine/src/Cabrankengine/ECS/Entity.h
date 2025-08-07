@@ -7,6 +7,7 @@ namespace cabrankengine
 	// This MUST match all the possible components in Components.hpp
 	typedef std::tuple<
 		CPlayer,
+		CEnemy,
 		CTransform,
 		CBoundingBox,
 		CLinearVelocity,
