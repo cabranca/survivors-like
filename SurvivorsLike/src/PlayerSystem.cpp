@@ -34,6 +34,9 @@ namespace survivors_like {
 		else if (Input::isKeyPressed(Key::D))
 			velocity.direction.x += 1.f;
 
+		if (glm::length(velocity.direction) > 0.f)
+			velocity.direction = glm::normalize(velocity.direction);
+
 		auto [mouseX, mouseY] = Input::getMousePosition();
 		auto& aim = m_PlayerEntity->getComponent<CMouseAim>();
 		aim.aimPosition = glm::vec2(mouseX, mouseY);
