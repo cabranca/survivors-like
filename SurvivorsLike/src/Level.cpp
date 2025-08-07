@@ -14,7 +14,7 @@ namespace survivors_like {
 	void Level::onUpdate(Timestep delta) {
 		m_EntityManager->onUpdate();
 		enemySpawnerCounter++;
-		if (enemySpawnerCounter) {
+		if (enemySpawnerCounter % 60 == 0) {
 			auto enemy = m_EntityManager->addEntity();
 			enemy->addComponent<CEnemy>();
 			enemy->addComponent<CTransform>(glm::vec3(1280.f, 720.f, 0.f), glm::vec3(), glm::vec3(50.f));
