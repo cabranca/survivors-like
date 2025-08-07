@@ -1,7 +1,5 @@
 #include "Level.h"
 
-#include <Cabrankengine/Core/Logger.h>
-
 using namespace cabrankengine;
 
 static int enemySpawnerCounter = 0;
