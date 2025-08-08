@@ -5,6 +5,7 @@
 #include "EnemyAISystem.h"
 #include "VelocitySystem.h"
 #include "CollisionSystem.h"
+#include "ScoreSystem.h"
 #include "RenderSystem.h"
 
 namespace survivors_like {
@@ -20,6 +21,7 @@ namespace survivors_like {
 			pushLayer(new EnemyAISystem(m_EntityManager));
 			pushLayer(new VelocitySystem(m_EntityManager));
 			pushLayer(new CollisionSystem(m_EntityManager));
+			pushLayer(new ScoreSystem(m_EntityManager));
 			pushLayer(new RenderSystem(m_EntityManager));
 
 			
