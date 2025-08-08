@@ -12,7 +12,9 @@ namespace cabrankengine
 		CCollisionBox,
 		CLinearVelocity,
 		CMouseAim,
-		CColor
+		CColor,
+		CText,
+		CScore
 	> ComponentTuple;
 
 	class Entity

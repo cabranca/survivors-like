@@ -1,6 +1,7 @@
 #pragma once
 
 #include <glm/glm.hpp>
+#include <imgui.h>
 
 namespace cabrankengine
 {
@@ -64,5 +65,26 @@ namespace cabrankengine
 		
 		CColor() : RGBA(1.f) {}
 		CColor(const glm::vec4& c) : RGBA(c) {}
+	};
+
+	class CText : public Component {
+		public:
+			ImFont* font; // Using ImFont as a placeholder for texture representation
+			float size;
+			glm::vec2 position; // 2D position for text rendering
+			glm::u8vec4 color; // RGBA color for the text
+
+			CText() : font(nullptr), size(12.f), position(0.f), color(255) {}
+			CText(ImFont* f, float s, const glm::vec2& pos, const glm::u8vec4& col)
+				: font(f), size(s), position(pos), color(col) {
+			}
+	};
+
+	class CScore : public Component {
+		public:
+			int value;
+
+			CScore() : value(0) {}
+			CScore(int v) : value(v) {}
 	};
 }
