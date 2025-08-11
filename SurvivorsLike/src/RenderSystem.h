@@ -20,5 +20,6 @@ namespace survivors_like {
 		cabrankengine::Ref<cabrankengine::EntityManager> m_EntityManager;
 		cabrankengine::Ref<cabrankengine::Entity> m_CameraEntity;
 		cabrankengine::OrthographicCamera m_Camera;
+		cabrankengine::ShaderLibrary m_ShaderLibrary;
 	};
 }
