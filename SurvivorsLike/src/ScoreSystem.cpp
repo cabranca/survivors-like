@@ -1,9 +1,9 @@
 #include "ScoreSystem.h"
 
 #include <Cabrankengine/Core/Logger.h>
-#include <imgui.h>
 #include <Cabrankengine/Core/Application.h>
 #include <Cabrankengine/Core/Window.h>
+#include <imgui.h>
 
 using namespace cabrankengine;
 
@@ -16,7 +16,7 @@ namespace survivors_like {
 		auto windowWidth = Application::get().getWindow().getWidth();
 		CText textComponent(nullptr, 48.f, glm::vec2(windowWidth / 2.f - 150.f, 10.f), glm::u8vec4(255));
 		ImGuiIO& io = ImGui::GetIO();
-		textComponent.font = io.Fonts->AddFontFromFileTTF("assets/OpenSans-Regular.ttf", 120.0f);
+		textComponent.font = io.Fonts->AddFontFromFileTTF("assets/OpenSans-Regular.ttf", 20.0f);
 		
 		m_ScoreLabel = m_EntityManager->addEntity();
 		m_ScoreLabel->addComponent<CText>(textComponent);
