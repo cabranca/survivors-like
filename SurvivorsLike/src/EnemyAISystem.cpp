@@ -15,6 +15,7 @@ namespace survivors_like {
 
         for (const EntPtr& entity : m_EntityManager->getEntities()) {
             if (entity->hasComponent<CPlayer>()) {
+                CE_ASSERT(entity->hasComponent<CTransform>(), "Player must have a transform component.");
                 m_PlayerEntity = entity;
                 break;
             }
