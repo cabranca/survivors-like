@@ -2,10 +2,16 @@
 
 #include <Cabrankengine/Renderer/OrthographicCamera.h>
 #include <Cabrankengine/Renderer/Shader.h>
+#include <Cabrankengine/Renderer/VertexArray.h>
+#include <Platform/OpenGL/OpenGLShader.h>
 
 namespace cabrankengine {
 
 	Renderer::SceneData* Renderer::s_SceneData = new Renderer::SceneData();
+
+	void Renderer::init() {
+		RenderCommand::init();
+	}
 
 	void Renderer::beginScene(OrthographicCamera& camera) {
 		s_SceneData->viewProjectionMatrix = camera.getViewProjectionMatrix();
@@ -17,9 +23,9 @@ namespace cabrankengine {
 
 	void Renderer::submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray, const glm::mat4& transform, const glm::vec4& color) {
 		shader->bind();
-		shader->uploadUniformMat4("u_viewProjection", s_SceneData->viewProjectionMatrix);
-		shader->uploadUniformMat4("u_Transform", transform);
-		shader->uploadUniformFloat4("u_Color", color);
+		std::dynamic_pointer_cast<OpenGLShader>(shader)->uploadUniformMat4("u_viewProjection", s_SceneData->viewProjectionMatrix);
+		std::dynamic_pointer_cast<OpenGLShader>(shader)->uploadUniformMat4("u_Transform", transform);
+		std::dynamic_pointer_cast<OpenGLShader>(shader)->uploadUniformFloat4("u_Color", color);
 		vertexArray->bind();
 		RenderCommand::drawIndexed(vertexArray);
 	}
