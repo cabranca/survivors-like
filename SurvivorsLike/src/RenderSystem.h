@@ -10,15 +10,15 @@ namespace survivors_like {
 
 	class RenderSystem : public cabrankengine::Layer {
 	public:
-		RenderSystem(const std::shared_ptr<cabrankengine::EntityManager>& entityManager);
+		RenderSystem(const cabrankengine::Ref<cabrankengine::EntityManager>& entityManager);
 
 		virtual void onUpdate(cabrankengine::Timestep delta) override;
 
 	private:
-		std::shared_ptr<cabrankengine::Shader> m_Shader;
-		std::shared_ptr<cabrankengine::VertexArray> m_SquareVA;
-		std::shared_ptr<cabrankengine::EntityManager> m_EntityManager;
-		std::shared_ptr<cabrankengine::Entity> m_CameraEntity;
+		cabrankengine::Ref<cabrankengine::Shader> m_Shader;
+		cabrankengine::Ref<cabrankengine::VertexArray> m_SquareVA;
+		cabrankengine::Ref<cabrankengine::EntityManager> m_EntityManager;
+		cabrankengine::Ref<cabrankengine::Entity> m_CameraEntity;
 		cabrankengine::OrthographicCamera m_Camera;
 	};
 }

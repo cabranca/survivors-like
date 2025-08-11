@@ -7,12 +7,12 @@ namespace survivors_like {
 
 	class CollisionSystem : public cabrankengine::Layer {
 		public:
-			CollisionSystem(const std::shared_ptr<cabrankengine::EntityManager>& entityManager);
+			CollisionSystem(const cabrankengine::Ref<cabrankengine::EntityManager>& entityManager);
 
 			void onUpdate(cabrankengine::Timestep delta);
 
 		private:
-			std::shared_ptr<cabrankengine::EntityManager> m_EntityManager;
-			std::shared_ptr<cabrankengine::Entity> m_PlayerEntity;
+			cabrankengine::Ref<cabrankengine::EntityManager> m_EntityManager;
+			cabrankengine::Ref<cabrankengine::Entity> m_PlayerEntity;
 	};
 }

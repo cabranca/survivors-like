@@ -7,11 +7,11 @@ namespace survivors_like {
 
     class VelocitySystem : public cabrankengine::Layer {
         public:
-            VelocitySystem(const std::shared_ptr<cabrankengine::EntityManager>& entityManager);
+            VelocitySystem(const cabrankengine::Ref<cabrankengine::EntityManager>& entityManager);
 
             virtual void onUpdate(cabrankengine::Timestep delta) override;
         
         private:            
-            std::shared_ptr<cabrankengine::EntityManager> m_EntityManager;
+            cabrankengine::Ref<cabrankengine::EntityManager> m_EntityManager;
     };
 }

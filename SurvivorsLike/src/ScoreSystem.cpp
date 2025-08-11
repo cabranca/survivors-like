@@ -9,7 +9,7 @@ using namespace cabrankengine;
 
 namespace survivors_like {
 
-	ScoreSystem::ScoreSystem(const std::shared_ptr<EntityManager>& entityManager)
+	ScoreSystem::ScoreSystem(const Ref<EntityManager>& entityManager)
 		: Layer("ScoreSystem"), m_EntityManager(entityManager) {
 		CE_INFO("Creating Score System");
 

@@ -1,12 +1,12 @@
 #pragma once
 
-#include <memory>
 #include <vector>
+#include <Cabrankengine/Core/Core.h>
 #include <Cabrankengine/ECS/Entity.h>
 
 namespace cabrankengine
 {
-	using EntPtr = std::shared_ptr<Entity>; // For now the idea is that the entities are shared between m_Entities and m_EntitiesToAdd.
+	using EntPtr = Ref<Entity>; // For now the idea is that the entities are shared between m_Entities and m_EntitiesToAdd.
 	using Entities = std::vector<EntPtr>;
 
 	class EntityManager

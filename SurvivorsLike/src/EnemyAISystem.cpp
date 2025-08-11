@@ -7,7 +7,7 @@ using namespace cabrankengine;
 
 namespace survivors_like {
 
-    EnemyAISystem::EnemyAISystem(const std::shared_ptr<cabrankengine::EntityManager>& entityManager)
+    EnemyAISystem::EnemyAISystem(const Ref<cabrankengine::EntityManager>& entityManager)
         : Layer ("EnemyAISystem") {
         CE_INFO("Creating EnemyAISystem");
 

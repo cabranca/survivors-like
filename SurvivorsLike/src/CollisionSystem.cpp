@@ -7,7 +7,7 @@ using namespace cabrankengine;
 
 namespace survivors_like {
 
-	CollisionSystem::CollisionSystem(const std::shared_ptr<EntityManager>& entityManager)
+	CollisionSystem::CollisionSystem(const Ref<EntityManager>& entityManager)
 		: m_EntityManager(entityManager) {
 		CE_INFO("Creating Collision System");
 		for (const auto& entity : m_EntityManager->getEntities()) {
@@ -34,8 +34,8 @@ namespace survivors_like {
 		implementado en el engine.
 	*/
 	void CollisionSystem::onUpdate(Timestep delta) {
-		std::vector<std::shared_ptr<Entity>> enemies;
-		std::vector<std::shared_ptr<Entity>> bullets;
+		std::vector<Ref<Entity>> enemies;
+		std::vector<Ref<Entity>> bullets;
 
 		for (const auto& entity : m_EntityManager->getEntities()) {
 			if (!entity->isActive() || !entity->hasComponent<CCollisionBox>()) continue;

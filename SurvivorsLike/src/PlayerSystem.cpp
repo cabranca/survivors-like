@@ -8,7 +8,7 @@ using namespace cabrankengine;
 
 namespace survivors_like {
 
-	PlayerSystem::PlayerSystem(const std::shared_ptr<EntityManager>& entityManager) 
+	PlayerSystem::PlayerSystem(const Ref<EntityManager>& entityManager) 
 		: Layer("PlayerSystem") {
 		CE_INFO("Creating PlayerSystem");
 

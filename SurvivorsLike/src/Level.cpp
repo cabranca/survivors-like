@@ -6,7 +6,7 @@ static int enemySpawnerCounter = 0;
 
 namespace survivors_like {
 
-	Level::Level(const std::shared_ptr<EntityManager>& entityManager) 
+	Level::Level(const Ref<EntityManager>& entityManager) 
 		: Layer("Level"), m_EntityManager(entityManager) {
 		
 	}

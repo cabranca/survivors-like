@@ -31,7 +31,7 @@ namespace survivors_like {
 		}
 
 	private:
-		std::shared_ptr<cabrankengine::EntityManager> m_EntityManager;
+		cabrankengine::Ref<cabrankengine::EntityManager> m_EntityManager;
 	};
 }
 

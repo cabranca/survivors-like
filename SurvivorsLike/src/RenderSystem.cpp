@@ -1,5 +1,8 @@
 #include "RenderSystem.h"
 
+#include <glm/ext/matrix_transform.hpp>
+#include <Cabrankengine/Core/Logger.h>
+#include <Cabrankengine/Renderer/Buffer.h>
 #include <Cabrankengine/Renderer/Renderer.h>
 
 using namespace cabrankengine;
@@ -8,10 +11,10 @@ using namespace glm;
 namespace survivors_like {
 
 	// TODO: get window size from the application
-	RenderSystem::RenderSystem(const std::shared_ptr<EntityManager>& entityManager) 
+	RenderSystem::RenderSystem(const Ref<EntityManager>& entityManager) 
 		: m_EntityManager(entityManager), m_Camera(0.f, 1600.f, 900.f, 0.f) {
 		CE_INFO("Creating Render System");
-		m_SquareVA.reset(VertexArray::create());
+		m_SquareVA = VertexArray::create();
 
 		float squareVertices[3 * 4] = {
 			-0.5f, -0.5f, 0.0f,
@@ -20,15 +23,15 @@ namespace survivors_like {
 			-0.5f,  0.5f, 0.0f
 		};
 
-		std::shared_ptr<VertexBuffer> squareVB;
-		squareVB.reset(VertexBuffer::create(squareVertices, sizeof(squareVertices)));
+		Ref<VertexBuffer> squareVB;
+		squareVB = VertexBuffer::create(squareVertices, sizeof(squareVertices));
 
 		squareVB->setLayout({ { ShaderDataType::Float3, "pos" } });
 		m_SquareVA->addVertexBuffer(squareVB);
 
 		uint32_t squareIndices[6] = { 0, 1, 2, 2, 3, 0 };
-		std::shared_ptr<IndexBuffer> squareIB;
-		squareIB.reset(IndexBuffer::create(squareIndices, sizeof(squareIndices) / sizeof(uint32_t)));
+		Ref<IndexBuffer> squareIB;
+		squareIB = IndexBuffer::create(squareIndices, sizeof(squareIndices) / sizeof(uint32_t));
 
 		m_SquareVA->setIndexBuffer(squareIB);
 
@@ -64,7 +67,7 @@ namespace survivors_like {
 				color = u_Color;
 			}
 		)";
-		m_Shader.reset(new Shader(blueVertexSrc, blueFragmentSrc));
+		//m_Shader = new Shader(blueVertexSrc, blueFragmentSrc);
 		CE_INFO("Player System created");
 	}
 

@@ -6,7 +6,7 @@ using namespace cabrankengine;
 
 namespace survivors_like {
     
-    VelocitySystem::VelocitySystem(const std::shared_ptr<cabrankengine::EntityManager>& entityManager)
+    VelocitySystem::VelocitySystem(const Ref<cabrankengine::EntityManager>& entityManager)
         : Layer ("VelocitySystem") {
         CE_INFO("Creating VelocitySystem");
 
