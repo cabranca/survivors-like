@@ -8,7 +8,7 @@ using namespace cabrankengine;
 namespace survivors_like {
 
 	CollisionSystem::CollisionSystem(const Ref<EntityManager>& entityManager)
-		: m_EntityManager(entityManager) {
+		: Layer("CollisionSystem"), m_EntityManager(entityManager) {
 		CE_INFO("Creating Collision System");
 		for (const auto& entity : m_EntityManager->getEntities()) {
 			if (entity->hasComponent<CPlayer>()) {
