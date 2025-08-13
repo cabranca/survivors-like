@@ -50,5 +50,3 @@ namespace cabrankengine {
 			static Window* create(const WindowProps& props = WindowProps());
 	};
 }
-
-

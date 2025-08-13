@@ -40,4 +40,3 @@ namespace cabrankengine
 		size_t m_TotalEntities; // Total amount of entities since the game started.
 	};
 }
-

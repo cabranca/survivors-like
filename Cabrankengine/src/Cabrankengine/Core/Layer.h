@@ -39,4 +39,3 @@ namespace cabrankengine {
 			std::string m_DebugName; // Name of the layer (mostly for debug)
 	};
 }
-
