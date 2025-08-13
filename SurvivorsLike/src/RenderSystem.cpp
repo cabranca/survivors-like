@@ -1,4 +1,5 @@
 #include "RenderSystem.h"
+#include "Cabrankengine/ECS/Components.hpp"
 
 #include <glm/ext/matrix_transform.hpp>
 #include <Cabrankengine/Core/Logger.h>
@@ -13,7 +14,7 @@ namespace survivors_like {
 
 	// TODO: get window size from the application
 	RenderSystem::RenderSystem(const Ref<EntityManager>& entityManager) 
-		: m_EntityManager(entityManager), m_Camera(0.f, 1600.f, 900.f, 0.f) {
+		: m_EntityManager(entityManager) {
 		CE_INFO("Creating Render System");
 		m_SquareVA = VertexArray::create();
 
@@ -37,14 +38,20 @@ namespace survivors_like {
 		auto shader = m_ShaderLibrary.load("assets/shaders/Texture.glsl");
 
 		std::dynamic_pointer_cast<cabrankengine::OpenGLShader>(shader)->bind();
-		CE_INFO("Player System created");
+
+		m_CameraEntity = m_EntityManager->getEntityWithComponent<CCamera>();
+
+		CE_INFO("Render System created");
 	}
 
 	void RenderSystem::onUpdate(Timestep delta) {
 		RenderCommand::setClearColor({ 0.1f, 0.1f, 0.1f, 1.f });
 		RenderCommand::clear();
 
-		Renderer::beginScene(m_Camera); // TODO: replace with camera position.
+		// This line alone could justify a CameraSystem?
+		m_CameraEntity->getComponent<CCamera>().getCamera().setPosition(m_CameraEntity->getComponent<CTransform>().position);
+
+		Renderer::beginScene(m_CameraEntity->getComponent<CCamera>().getCamera()); // TODO: replace with camera position.
 
 		auto shader = m_ShaderLibrary.get("Texture");
 
