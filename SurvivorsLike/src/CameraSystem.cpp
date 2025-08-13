@@ -19,6 +19,6 @@ namespace survivors_like {
     };
 
     void CameraSystem::onUpdate(Timestep delta) {
-        m_CameraEntity->getComponent<CCamera>().getCamera().setPosition(m_CameraEntity->getComponent<CTransform>().position);
+        m_CameraEntity->getComponent<CCamera>().camera.setPosition(m_CameraEntity->getComponent<CTransform>().position);
     }
 }

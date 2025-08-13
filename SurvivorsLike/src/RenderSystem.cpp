@@ -48,7 +48,7 @@ namespace survivors_like {
 		RenderCommand::setClearColor({ 0.1f, 0.1f, 0.1f, 1.f });
 		RenderCommand::clear();
 		
-		Renderer::beginScene(m_CameraEntity->getComponent<CCamera>().getCamera());
+		Renderer::beginScene(m_CameraEntity->getComponent<CCamera>().camera);
 
 		auto shader = m_ShaderLibrary.get("Texture");
 

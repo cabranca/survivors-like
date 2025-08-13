@@ -21,16 +21,12 @@ namespace cabrankengine
 	{
 	public:
 
-		CCamera() : m_Camera(0.f, 0.f, 0.f, 0.f) {}
+		CCamera() : camera(0.f, 0.f, 0.f, 0.f) {}
 
 		// x and y will be the camera clipping plane horizontal and vertical sizes respectively
-		CCamera(float x, float y) : m_Camera(-x / 2.f, x / 2.f, y / 2.f, -y / 2.f) {}
+		CCamera(float x, float y) : camera(-x / 2.f, x / 2.f, y / 2.f, -y / 2.f) {}
 
-		cabrankengine::OrthographicCamera& getCamera() { return m_Camera; }
-
-	private:
-
-		cabrankengine::OrthographicCamera m_Camera;
+		cabrankengine::OrthographicCamera camera;
 	};
 
 	class CTransform : public Component
