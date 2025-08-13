@@ -1,4 +1,5 @@
 #include "EnemyAISystem.h"
+#include "Cabrankengine/ECS/Components.hpp"
 
 #include <Cabrankengine/Core/Logger.h>
 #include <glm/geometric.hpp>
@@ -13,13 +14,7 @@ namespace survivors_like {
 
         m_EntityManager = entityManager;
 
-        for (const EntPtr& entity : m_EntityManager->getEntities()) {
-            if (entity->hasComponent<CPlayer>()) {
-                CE_ASSERT(entity->hasComponent<CTransform>(), "Player must have a transform component.");
-                m_PlayerEntity = entity;
-                break;
-            }
-        }
+        m_PlayerEntity = m_EntityManager->getEntityWithComponent<CPlayer>();
 
         CE_INFO("EnemyAISystem created");
     }
