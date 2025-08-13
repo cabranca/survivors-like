@@ -3,6 +3,10 @@
 #include <Cabrankengine/Core/Logger.h>
 #include <Cabrankengine/Core/Timestep.h>
 #include <Cabrankengine/ECS/Components.hpp>
+#include <random>
+
+static std::mt19937 rng{ std::random_device{}() };
+static std::uniform_real_distribution<float> angleDist(0.0f, 2.0f * M_PI);
 
 using namespace cabrankengine;
 
