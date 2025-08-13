@@ -23,6 +23,17 @@ namespace cabrankengine
 		// Return all entities.
 		const Entities& getEntities() const;
 
+		// Return first instance of an entity with the required component, or nullptr if not found
+		template <typename T>
+		const EntPtr getEntityWithComponent() {
+			for (auto& entity : m_Entities) {
+				if (entity->hasComponent<T>()) {
+					return entity;
+				}
+			}
+			return nullptr;
+		}
+
 	private:
 		Entities m_Entities; // All the current entities.
 		Entities m_EntitiesToAdd; // Entities to be added in the next Entity Manager Update.
