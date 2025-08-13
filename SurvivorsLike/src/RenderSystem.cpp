@@ -47,11 +47,8 @@ namespace survivors_like {
 	void RenderSystem::onUpdate(Timestep delta) {
 		RenderCommand::setClearColor({ 0.1f, 0.1f, 0.1f, 1.f });
 		RenderCommand::clear();
-
-		// This line alone could justify a CameraSystem?
-		m_CameraEntity->getComponent<CCamera>().getCamera().setPosition(m_CameraEntity->getComponent<CTransform>().position);
-
-		Renderer::beginScene(m_CameraEntity->getComponent<CCamera>().getCamera()); // TODO: replace with camera position.
+		
+		Renderer::beginScene(m_CameraEntity->getComponent<CCamera>().getCamera());
 
 		auto shader = m_ShaderLibrary.get("Texture");
 

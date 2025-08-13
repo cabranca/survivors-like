@@ -1,5 +1,6 @@
 #include <Cabrankengine.h>
 
+#include "CameraSystem.h"
 #include "Level.h"
 #include "PlayerSystem.h"
 #include "EnemySpawnSystem.h"
@@ -19,6 +20,7 @@ namespace survivors_like {
 			pushLayer(new Level(m_EntityManager));
 			pushLayer(new PlayerSystem(m_EntityManager));
 			m_EntityManager->onUpdate(); // TODO: Maybe we could add another method to EntityManager to add an entity and update it immediately?
+			pushLayer(new CameraSystem(m_EntityManager));
 			pushLayer(new EnemySpawnSystem(m_EntityManager));
 			pushLayer(new EnemyAISystem(m_EntityManager));
 			pushLayer(new VelocitySystem(m_EntityManager));
