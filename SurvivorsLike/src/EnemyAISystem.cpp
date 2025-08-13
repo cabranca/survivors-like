@@ -15,6 +15,8 @@ namespace survivors_like {
         m_EntityManager = entityManager;
 
         m_PlayerEntity = m_EntityManager->getEntityWithComponent<CPlayer>();
+        CE_ASSERT(m_PlayerEntity != nullptr, "Player entity not found.");
+        CE_ASSERT(m_PlayerEntity->hasComponent<CTransform>(), "Player must have a transform component.");
 
         CE_INFO("EnemyAISystem created");
     }
