@@ -8,11 +8,9 @@ using namespace cabrankengine;
 
 namespace survivors_like {
 
-    EnemyAISystem::EnemyAISystem(const Ref<cabrankengine::EntityManager>& entityManager)
-        : Layer ("EnemyAISystem") {
+    EnemyAISystem::EnemyAISystem(const Ref<EntityManager>& entityManager)
+        : Layer ("EnemyAISystem"), m_EntityManager(entityManager) {
         CE_INFO("Creating EnemyAISystem");
-
-        m_EntityManager = entityManager;
 
         m_PlayerEntity = m_EntityManager->getEntityWithComponent<CPlayer>();
         CE_ASSERT(m_PlayerEntity != nullptr, "Player entity not found.");
