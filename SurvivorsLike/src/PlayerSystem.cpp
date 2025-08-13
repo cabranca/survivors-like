@@ -14,7 +14,8 @@ namespace survivors_like {
 
 		m_PlayerEntity = entityManager->addEntity();
 		m_PlayerEntity->addComponent<CPlayer>();
-		m_PlayerEntity->addComponent<CTransform>(glm::vec3(), glm::vec3(), glm::vec3(50.f));
+		m_PlayerEntity->addComponent<CTransform>(glm::vec3(1600.f / 2, 900.f / 2, 0.f), glm::vec3(), glm::vec3(50.f));
+		m_PlayerEntity->addComponent<CCamera>(1600.f, 900.f); // TODO: replace with window size from application
 		m_PlayerEntity->addComponent<CLinearVelocity>(glm::vec3(0.f), 100.f);
 		m_PlayerEntity->addComponent<CMouseAim>();
 		m_PlayerEntity->addComponent<CCollisionBox>(glm::vec3(50.f));
