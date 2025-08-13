@@ -1,5 +1,4 @@
 #include "RenderSystem.h"
-#include "Cabrankengine/ECS/Components.hpp"
 
 #include <glm/ext/matrix_transform.hpp>
 #include <Cabrankengine/Core/Logger.h>
