@@ -1,5 +1,6 @@
 #pragma once
 
+#include <Cabrankengine/Renderer/OrthographicCamera.h>
 #include <glm/glm.hpp>
 #include <imgui.h>
 
@@ -15,6 +16,22 @@ namespace cabrankengine
 
 	class CPlayer : public Component {};
 	class CEnemy : public Component {};
+
+	class CCamera : public Component
+	{
+	public:
+
+		CCamera() : m_Camera(0.f, 0.f, 0.f, 0.f) {}
+
+		// x and y will be the camera clipping plane horizontal and vertical sizes respectively
+		CCamera(float x, float y) : m_Camera(-x / 2.f, x / 2.f, y / 2.f, -y / 2.f) {}
+
+		cabrankengine::OrthographicCamera& getCamera() { return m_Camera; }
+
+	private:
+
+		cabrankengine::OrthographicCamera m_Camera;
+	};
 
 	class CTransform : public Component
 	{
