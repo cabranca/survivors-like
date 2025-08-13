@@ -2,6 +2,7 @@
 
 #include "Level.h"
 #include "PlayerSystem.h"
+#include "EnemySpawnSystem.h"
 #include "EnemyAISystem.h"
 #include "VelocitySystem.h"
 #include "CollisionSystem.h"
@@ -18,17 +19,15 @@ namespace survivors_like {
 			pushLayer(new Level(m_EntityManager));
 			pushLayer(new PlayerSystem(m_EntityManager));
 			m_EntityManager->onUpdate(); // TODO: Maybe we could add another method to EntityManager to add an entity and update it immediately?
+			pushLayer(new EnemySpawnSystem(m_EntityManager));
 			pushLayer(new EnemyAISystem(m_EntityManager));
 			pushLayer(new VelocitySystem(m_EntityManager));
 			pushLayer(new CollisionSystem(m_EntityManager));
 			pushLayer(new ScoreSystem(m_EntityManager));
-			pushLayer(new RenderSystem(m_EntityManager));
-
-			
+			pushLayer(new RenderSystem(m_EntityManager));			
 		}
-		~SurvivorsLike() {
 
-		}
+		~SurvivorsLike() {};
 
 	private:
 		cabrankengine::Ref<cabrankengine::EntityManager> m_EntityManager;
