@@ -14,7 +14,7 @@ namespace survivors_like {
 
 	// TODO: get window size from the application
 	RenderSystem::RenderSystem(const Ref<EntityManager>& entityManager) 
-		: m_EntityManager(entityManager) {
+		: Layer("RenderSystem"), m_EntityManager(entityManager) {
 		CE_INFO("Creating Render System");
 		m_SquareVA = VertexArray::create();
 
