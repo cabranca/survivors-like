@@ -24,7 +24,7 @@ namespace survivors_like {
 
     void EnemySpawnSystem::spawnEnemy() {
         const glm::vec3 playerPosition = m_PlayerEntity->getComponent<CTransform>().position;
-        const float spawnRadius = 800.f + 50.f;
+        const float spawnRadius = 800.f + 50.f; // TODO: use application window size instead, keep offset
         const float angle = angleDist(rng); // Random angle between 0° and 360°
         const auto spawnPosition = playerPosition + glm::vec3(
             spawnRadius * cos(angle),
