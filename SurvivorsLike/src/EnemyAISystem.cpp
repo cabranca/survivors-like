@@ -13,7 +13,7 @@ namespace survivors_like {
         CE_INFO("Creating EnemyAISystem");
 
         m_PlayerEntity = m_EntityManager->getEntityWithComponent<CPlayer>();
-        CE_ASSERT(m_PlayerEntity != nullptr, "Player entity not found.");
+        CE_ASSERT(m_PlayerEntity, "Player entity not found.");
         CE_ASSERT(m_PlayerEntity->hasComponent<CTransform>(), "Player must have a transform component.");
 
         CE_INFO("EnemyAISystem created");
