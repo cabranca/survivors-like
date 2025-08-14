@@ -8,10 +8,13 @@
 namespace cabrankengine {
 
 	// This class is used to perform input polling.
-	// This is a mix between an interface and a Pimpl pattern.
-	// TODO: check if this is a good design choice.
+	// On one hand, the class is abstract so it can be implemented for different platforms (e.g., Windows, Linux, etc.) such as the renderer related classes.
+	// On the other hand, it is a singleton so that we can access it from anywhere in the code.
+	// As we need to access it from anywhere, the methods are static. That's why there is an indirection through a static instance pointer.
 	class Input {
 		public:
+			virtual ~Input() = default;
+
 			// Returns whether a certain key is pressed.
 			static bool isKeyPressed(KeyCode keyCode) { return s_Instance->isKeyPressedImpl(keyCode); }
 
@@ -35,6 +38,8 @@ namespace cabrankengine {
 			virtual float getMouseYImpl() = 0;
 
 		private:
-			static Input* s_Instance; //TODO: check how to initialize inline (C++17/20 feature).
+			// This could be initialized inline but it is initialized in the platform specific implementation file.
+			// This is not the approach for the renderer but it could be.
+			static Input* s_Instance;
 	};
 }

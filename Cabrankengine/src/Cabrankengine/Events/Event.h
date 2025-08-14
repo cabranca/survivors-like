@@ -2,6 +2,7 @@
 
 #include <string>
 #include <ostream>
+#include <Cabrankengine/Core/Core.h>
 
 namespace cabrankengine {
 
@@ -17,11 +18,11 @@ namespace cabrankengine {
 	// Categories to filter events with bitmasks
 	enum EventCategory {
 		None = 0,
-		EventCategoryApplication = bit(0),
-		EventCategoryInput = bit(1),
-		EventCategoryKeyboard = bit(2),
-		EventCategoryMouse = bit(3),
-		EventCategoryMouseButton = bit(4)
+		EventCategoryApplication = BIT(0),
+		EventCategoryInput = BIT(1),
+		EventCategoryKeyboard = BIT(2),
+		EventCategoryMouse = BIT(3),
+		EventCategoryMouseButton = BIT(4)
 	};
 
 // Macros to avoid boilerplate code regarding the event type handling
@@ -37,15 +38,13 @@ namespace cabrankengine {
 		public:
 			virtual ~Event() = default;
 
-			bool Handled = false; // TODO: for real, why public?
-
 			// Returns the event type
 			virtual EventType getEventType() const = 0;
 
 			// Returns the event name for debugging
 			virtual const char* getName() const = 0;
 
-			// Returns the category bitmask
+			// Returns the category BITmask
 			virtual int getCategoryFlags() const = 0;
 
 			// Returns the string form of the event name
@@ -53,6 +52,15 @@ namespace cabrankengine {
 
 			// Returns whether the event category matches by the given category
 			bool isInCategory(EventCategory category) const { return getCategoryFlags() & category; }
+
+			// Returns whether the event was handled
+			bool handled() const { return m_Handled; }
+
+			// Sets the handled member to true
+			void setHandled() { m_Handled = true; }
+
+	private:
+		bool m_Handled = false; // This is a private member to avoid direct manipulation, use the public Handled member instead
 	};
 
 	class EventDispatcher {
@@ -66,7 +74,8 @@ namespace cabrankengine {
 			bool dispatch(const F& func) {
 				if (m_Event.getEventType() == T::getStaticType())
 				{
-					m_Event.Handled |= func(static_cast<T&>(m_Event));
+					if (func(static_cast<T&>(m_Event)))
+						m_Event.setHandled();
 					return true;
 				}
 				return false;

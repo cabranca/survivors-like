@@ -9,16 +9,13 @@ namespace cabrankengine {
 	class ImGuiLayer : public Layer {
 		public:
 			ImGuiLayer();
-			~ImGuiLayer();
+			~ImGuiLayer() = default;
 
 			// Callback for when the layer is pushed to the stack
 			virtual void onAttach() override;
 
 			// Callback for when the layer is popped from the stack
-			virtual void onDettach() override;
-
-			// Callback for when it's time to render the ImGui layer
-			virtual void onImGuiRender() override;
+			virtual void onDetach() override;
 
 			// Initialize backends for ImGui rendering
 			void begin();

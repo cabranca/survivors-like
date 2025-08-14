@@ -15,14 +15,20 @@ namespace cabrankengine {
 			// Initializes the renderer, setting up necessary resources and state.
 			static void init();
 
+			// Shuts down the renderer, releasing all resources and cleaning up state.
+			static void shutdown();
+
 			// Sets the necessary general data to render a scene, such as the camera, the lighting, etc.
 			static void beginScene(OrthographicCamera& camera);
 
 			// Submits a draw call to render a shader with a vertex array and an optional transformation matrix.
-			static void submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray, const glm::mat4& transform = glm::mat4(1.f), const glm::vec4& color = glm::vec4(1.f));
+			static void submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray, const glm::mat4& transform = glm::mat4(1.f));
 
 			// Ends the current scene, finalizing rendering operations.
 			static void endScene();
+
+			// Sets the viewport dimensions for rendering.
+			static void onWindowResize(uint32_t width, uint32_t height);
 
 			// Returns the current API being used, allowing access to lower-level rendering functions.
 			static RendererAPI::API getAPI() { return RendererAPI::getAPI(); }
@@ -33,6 +39,6 @@ namespace cabrankengine {
 				glm::mat4 viewProjectionMatrix;
 			};
 
-			static SceneData* s_SceneData; // Current scene data used for rendering.
+			inline static SceneData* s_SceneData = new Renderer::SceneData(); // Current scene data used for rendering.
 	};
 }

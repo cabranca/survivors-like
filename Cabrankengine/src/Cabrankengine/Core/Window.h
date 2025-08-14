@@ -10,10 +10,10 @@ namespace cabrankengine {
 	// Basic properties of every Window implementation
 	struct WindowProps {
 		std::string Title;
-		unsigned int Width;
-		unsigned int Height;
+		int Width;
+		int Height;
 
-		WindowProps(const std::string& title = "Cabrankengine", unsigned int width = 1600, unsigned int height = 900)
+		WindowProps(const std::string& title = "Cabrankengine", int width = 1600, int height = 900)
 			: Title(title), Width(width), Height(height) { }
 	};
 
@@ -22,17 +22,16 @@ namespace cabrankengine {
 		public:
 			using EventCallbackFn = std::function<void(Event&)>; // Callback for the events. Here the signature is stated: it must get the event as argument and return nothing
 
-			// TODO: Could this be pure virtual?
-			virtual ~Window() {}
+			virtual ~Window() = default;
 
 			// Callback for the window update
 			virtual void onUpdate() = 0;
 
 			// Returns the window width
-			virtual unsigned int getWidth() const = 0;
+			virtual int getWidth() const = 0;
 
 			// Returns the window height
-			virtual unsigned int getHeight() const = 0;
+			virtual int getHeight() const = 0;
 
 			// Sets the callback function for the event polling
 			virtual void setEventCallback(const EventCallbackFn& callback) = 0;

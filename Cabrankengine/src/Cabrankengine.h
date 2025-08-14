@@ -10,18 +10,20 @@
 #include <Cabrankengine/Core/KeyCodes.h>
 #include <Cabrankengine/Core/MouseCodes.h>
 
+#include <Cabrankengine/Debug/Instrumentator.h>
+
 #include <Cabrankengine/ImGui/ImGuiLayer.h>
 
 
 // --- Renderer ---
 #include <Cabrankengine/Renderer/Renderer.h>
+#include <Cabrankengine/Renderer/Renderer2D.h>
 #include <Cabrankengine/Renderer/RenderCommand.h>
 
 #include <Cabrankengine/Renderer/Buffer.h>
 #include <Cabrankengine/Renderer/Shader.h>
+#include <Cabrankengine/Renderer/Texture.h>
 #include <Cabrankengine/Renderer/VertexArray.h>
 
 #include <Cabrankengine/Renderer/OrthographicCamera.h>
-
-// --- Entry Point ---
-#include "Cabrankengine/Core/EntryPoint.h"
+#include <Cabrankengine/Renderer/OrthographicCameraController.h>
