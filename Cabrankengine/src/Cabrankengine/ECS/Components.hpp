@@ -16,6 +16,7 @@ namespace cabrankengine
 
 	class CPlayer : public Component {};
 	class CEnemy : public Component {};
+	class CBullet : public Component {};
 
 	class CCamera : public Component
 	{

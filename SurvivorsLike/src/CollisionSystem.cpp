@@ -44,7 +44,22 @@ namespace survivors_like {
 				enemies.push_back(entity);
 			}
 
-			// Push bullets to the vector.
+			if (entity->hasComponent<CBullet>()) {
+				bullets.push_back(entity);
+			}
+		}
+
+		for (const auto& bullet : bullets) {
+			const auto& bulletCollisionBox = bullet->getComponent<CCollisionBox>();
+			const auto& bulletTransform = bullet->getComponent<CTransform>();
+
+			for (const auto& enemy : enemies) {
+				const auto& enemyCollisionBox = enemy->getComponent<CCollisionBox>();
+				const auto& enemyTransform = enemy->getComponent<CTransform>();
+				if (CollisionSolver::AABBCollision(bulletTransform.position, bulletCollisionBox, enemyTransform.position, enemyCollisionBox)) {
+					enemy->destroy();
+				}
+			}
 		}
 
 		for (const auto& enemy : enemies) {

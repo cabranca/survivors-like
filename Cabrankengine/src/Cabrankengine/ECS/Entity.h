@@ -8,6 +8,7 @@ namespace cabrankengine
 	typedef std::tuple<
 		CPlayer,
 		CEnemy,
+		CBullet,
 		CCamera,
 		CTransform,
 		CCollisionBox,
