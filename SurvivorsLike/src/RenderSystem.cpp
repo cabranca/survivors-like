@@ -3,7 +3,8 @@
 #include <glm/ext/matrix_transform.hpp>
 #include <Cabrankengine/Core/Logger.h>
 #include <Cabrankengine/Renderer/Buffer.h>
-#include <Cabrankengine/Renderer/Renderer.h>
+#include <Cabrankengine/Renderer/RenderCommand.h>
+#include <Cabrankengine/Renderer/Renderer2D.h>
 #include <Platform/OpenGL/OpenGLShader.h>
 
 using namespace cabrankengine;
@@ -47,7 +48,7 @@ namespace survivors_like {
 		RenderCommand::setClearColor({ 0.1f, 0.1f, 0.1f, 1.f });
 		RenderCommand::clear();
 		
-		Renderer::beginScene(m_CameraEntity->getComponent<CCamera>().camera);
+		Renderer2D::beginScene(m_CameraEntity->getComponent<CCamera>().camera);
 
 		auto shader = m_ShaderLibrary.get("Texture");
 
@@ -59,8 +60,8 @@ namespace survivors_like {
 			auto& color = entity->getComponent<CColor>();
 
 			auto squareTransform = scale(translate(mat4(1.f), transform.position), transform.scale);
-			Renderer::submit(shader, m_SquareVA, squareTransform, color.RGBA);
+			Renderer2D::drawQuad(transform.position, transform.scale, color.RGBA, 1.0f);
 		}
-		Renderer::endScene();
+		Renderer2D::endScene();
 	}
 }

@@ -1,5 +1,7 @@
 #include <Cabrankengine.h>
 
+#include <Cabrankengine/Core/EntryPoint.h>
+
 #include "Level.h"
 #include "PlayerSystem.h"
 #include "CameraSystem.h"
@@ -40,6 +42,6 @@ namespace survivors_like {
 	};
 }
 
-cabrankengine::Application* cabrankengine::CreateApplication() {
+cabrankengine::Application* cabrankengine::createApplication() {
 	return new survivors_like::SurvivorsLike();
 }
