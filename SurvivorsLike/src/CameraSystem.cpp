@@ -12,7 +12,7 @@ namespace survivors_like {
         CE_INFO("Creating CameraSystem");
 
         m_CameraEntity = m_EntityManager->getEntityWithComponent<CCamera>();
-        CE_ASSERT(m_CameraEntity != nullptr, "Camera entity not found.");
+        CE_ASSERT(m_CameraEntity, "Camera entity not found.");
         CE_ASSERT(m_CameraEntity->hasComponent<CTransform>(), "Camera entity must have a transform component.");
 
         CE_INFO("CameraSystem created");
