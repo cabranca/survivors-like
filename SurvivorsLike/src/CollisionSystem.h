@@ -12,6 +12,8 @@ namespace survivors_like {
 			void onUpdate(cabrankengine::Timestep delta);
 
 		private:
+			bool isColliding(cabrankengine::EntPtr e1, cabrankengine::EntPtr e2);
+
 			cabrankengine::Ref<cabrankengine::EntityManager> m_EntityManager;
 			cabrankengine::Ref<cabrankengine::Entity> m_PlayerEntity;
 	};

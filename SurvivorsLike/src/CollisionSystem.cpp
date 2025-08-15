@@ -49,27 +49,27 @@ namespace survivors_like {
 			}
 		}
 
-		for (const auto& bullet : bullets) {
-			const auto& bulletCollisionBox = bullet->getComponent<CCollisionBox>();
-			const auto& bulletTransform = bullet->getComponent<CTransform>();
-
-			for (const auto& enemy : enemies) {
-				const auto& enemyCollisionBox = enemy->getComponent<CCollisionBox>();
-				const auto& enemyTransform = enemy->getComponent<CTransform>();
-				if (CollisionSolver::AABBCollision(bulletTransform.position, bulletCollisionBox, enemyTransform.position, enemyCollisionBox)) {
+		for (const auto& enemy : enemies) {
+			for (const auto& bullet : bullets) {
+				if (isColliding(enemy, bullet)) {
 					enemy->destroy();
 				}
 			}
-		}
-
-		for (const auto& enemy : enemies) {
-			const auto& enemyCollisionBox = enemy->getComponent<CCollisionBox>();
-			const auto& enemyTransform = enemy->getComponent<CTransform>();
-			const auto& playerCollisionBox = m_PlayerEntity->getComponent<CCollisionBox>();
-			const auto& playerTransform = m_PlayerEntity->getComponent<CTransform>();
-			if (CollisionSolver::AABBCollision(enemyTransform.position, enemyCollisionBox, playerTransform.position, playerCollisionBox)) {
+			if (isColliding(enemy, m_PlayerEntity)) {
 				m_PlayerEntity->destroy(); // TODO: Handle player death
 			}
 		}
+	}
+
+	bool CollisionSystem::isColliding(cabrankengine::EntPtr e1, cabrankengine::EntPtr e2) {
+		const auto& e1Transform = e1->getComponent<CTransform>();
+		const auto& e1CollisionBox = e1->getComponent<CCollisionBox>();
+		const auto& e2Transform = e2->getComponent<CTransform>();
+		const auto& e2CollisionBox = e2->getComponent<CCollisionBox>();
+		
+		return CollisionSolver::AABBCollision(
+			e1Transform.position, e1CollisionBox,
+			e2Transform.position, e2CollisionBox
+		);
 	}
 }
