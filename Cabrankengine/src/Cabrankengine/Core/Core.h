@@ -29,8 +29,6 @@
 	#endif
 #endif
 
-
-// Will need to update to support Linux since __debugbreak doesn't exist there
 #ifdef CE_ENABLE_ASSERTS
 	#define CE_ASSERT(x, ...) { if(!(x)) { CE_ERROR("Assertion failed: {0}", __VA_ARGS__); CE_DEBUG_BREAK; } }
 	#define CE_CORE_ASSERT(x, ...) { if(!(x)) { CE_CORE_ERROR("Assertion failed: {0}", __VA_ARGS__); CE_DEBUG_BREAK; } }
