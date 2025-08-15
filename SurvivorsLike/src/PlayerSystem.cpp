@@ -1,10 +1,12 @@
 #include "PlayerSystem.h"
 
+#include <glm/gtc/type_ptr.hpp>
+#include <imgui.h>
 #include <Cabrankengine/Core/Input.h>
 #include <Cabrankengine/Core/Logger.h>
-#include "glm/geometric.hpp"
 
 using namespace cabrankengine;
+using namespace glm;
 
 namespace survivors_like {
 
@@ -38,5 +40,14 @@ namespace survivors_like {
 
 		if (glm::length(velocity.direction) > 0.f)
 			velocity.direction = glm::normalize(velocity.direction);
+	}
+
+	void PlayerSystem::onImGuiRender() {
+		ImGui::Begin("Player Settings");
+
+		auto& velocity = m_PlayerEntity->getComponent<CLinearVelocity>();
+		ImGui::InputFloat("Player speed", &velocity.speed, 50.f);
+
+		ImGui::End();
 	}
 }

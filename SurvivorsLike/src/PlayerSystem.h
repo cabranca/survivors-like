@@ -12,6 +12,9 @@ namespace survivors_like {
 		// Callback for when the layer must update
 		virtual void onUpdate(cabrankengine::Timestep delta) override;
 
+		// Callback in case the layer needs to render something using ImGui
+		virtual void onImGuiRender() override;
+
 	private:
 		cabrankengine::Ref<cabrankengine::Entity> m_PlayerEntity; // Player entity to be controlled by this system
 	};
