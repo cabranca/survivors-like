@@ -1,9 +1,9 @@
 #include "EnemySpawnSystem.h"
 
+#include <random>
 #include <Cabrankengine/Core/Logger.h>
 #include <Cabrankengine/Core/Timestep.h>
 #include <Cabrankengine/ECS/Components.hpp>
-#include <random>
 
 constexpr float PI = 3.14159265358979323846f; // Define PI constant if not available
 static std::mt19937 rng{ std::random_device{}() };
@@ -23,6 +23,8 @@ namespace survivors_like {
     };
 
     void EnemySpawnSystem::onUpdate(Timestep delta) {
+        if (!m_PlayerEntity->isActive()) return;
+
         enemySpawnerCounter++;
 		if (enemySpawnerCounter % 60 == 0) spawnEnemy();
     };

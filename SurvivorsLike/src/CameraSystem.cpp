@@ -1,8 +1,8 @@
 #include "CameraSystem.h"
-#include "Cabrankengine/Core/Timestep.h"
-#include "Cabrankengine/ECS/Components.hpp"
 
 #include <Cabrankengine/Core/Logger.h>
+#include <Cabrankengine/Core/Timestep.h>
+#include <Cabrankengine/ECS/Components.hpp>
 
 using namespace cabrankengine;
 
@@ -19,6 +19,8 @@ namespace survivors_like {
     };
 
     void CameraSystem::onUpdate(Timestep delta) {
+        if (!m_CameraEntity->isActive()) return;
+
         m_CameraEntity->getComponent<CCamera>().camera.setPosition(m_CameraEntity->getComponent<CTransform>().position);
     }
 }

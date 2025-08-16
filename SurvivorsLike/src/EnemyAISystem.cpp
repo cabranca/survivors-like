@@ -1,8 +1,8 @@
 #include "EnemyAISystem.h"
 
+#include <glm/geometric.hpp>
 #include <Cabrankengine/Core/Logger.h>
 #include <Cabrankengine/ECS/Components.hpp>
-#include <glm/geometric.hpp>
 
 using namespace cabrankengine;
 
@@ -20,6 +20,8 @@ namespace survivors_like {
     }
 
     void EnemyAISystem::onUpdate(Timestep delta) {
+        if (!m_PlayerEntity->isActive()) return;
+        
         const glm::vec3& playerPosition = m_PlayerEntity->getComponent<CTransform>().position;
 
         for (const EntPtr& entity : m_EntityManager->getEntities()) {
