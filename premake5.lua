@@ -13,7 +13,7 @@ IncludeDir["glad"] = "Cabrankengine/vendor/glad/include"
 IncludeDir["ImGui"] = "Cabrankengine/vendor/imgui"
 IncludeDir["glm"] = "Cabrankengine/vendor/glm"
 IncludeDir["stb_image"] = "Cabrankengine/vendor/stb_image"
-IncludeDir["irrKlang"] = "Cabrankengine/vendor/irrKlang/include"
+IncludeDir["irrKlang"] = "Cabrankengine/vendor/irrklang/include"
 
 
 include "Cabrankengine/vendor/GLFW"
@@ -113,8 +113,8 @@ project "SurvivorsLike"
 
     files {"%{prj.name}/src/**.h", "%{prj.name}/src/**.cpp"}
     includedirs {"Cabrankengine/vendor/spdlog/include", "Cabrankengine/src", "%{IncludeDir.glm}", "%{IncludeDir.ImGui}", "%{IncludeDir.irrKlang}"}
-    libdirs {"Cabrankengine/vendor/irrKlang/lib"}
-    links {"Cabrankengine", "GLFW", "glad", "ImGui", "irrKlang"}
+    libdirs {"Cabrankengine/vendor/irrklang/lib"}
+    links {"Cabrankengine", "GLFW", "glad", "ImGui", "IrrKlang"}
 
     filter "system:windows"
         systemversion "latest"
@@ -125,6 +125,7 @@ project "SurvivorsLike"
         pic "on"
 
         links { "X11", "Xrandr", "Xi", "Xxf86vm", "Xcursor", "pthread", "dl", "GL" }
+        linkoptions { "-Wl,-rpath,'$$ORIGIN'" }
         
     filter "configurations:Debug"
         defines "CE_DEBUG"
