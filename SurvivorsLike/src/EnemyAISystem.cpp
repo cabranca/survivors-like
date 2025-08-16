@@ -1,8 +1,8 @@
 #include "EnemyAISystem.h"
 
+#include <glm/geometric.hpp>
 #include <Cabrankengine/Core/Logger.h>
 #include <Cabrankengine/ECS/Components.hpp>
-#include <glm/geometric.hpp>
 
 using namespace cabrankengine;
 

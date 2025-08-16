@@ -1,10 +1,10 @@
 #pragma once
 
 #include <Cabrankengine/Core/Layer.h>
-#include <Cabrankengine/Renderer/Shader.h>
-#include <Cabrankengine/Renderer/VertexArray.h>
 #include <Cabrankengine/ECS/EntityManager.h>
 #include <Cabrankengine/Renderer/OrthographicCamera.h>
+#include <Cabrankengine/Renderer/Shader.h>
+#include <Cabrankengine/Renderer/VertexArray.h>
 
 namespace survivors_like {
 

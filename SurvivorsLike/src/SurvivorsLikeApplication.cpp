@@ -4,12 +4,12 @@
 
 #include "Level.h"
 #include "PlayerSystem.h"
-#include "CameraSystem.h"
 #include "AimSystem.h"
 #include "BulletSystem.h"
 #include "EnemySpawnSystem.h"
 #include "EnemyAISystem.h"
 #include "VelocitySystem.h"
+#include "CameraSystem.h"
 #include "CollisionSystem.h"
 #include "ScoreSystem.h"
 #include "RenderSystem.h"

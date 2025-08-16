@@ -1,9 +1,9 @@
 #include "ScoreSystem.h"
 
-#include <Cabrankengine/Core/Logger.h>
-#include <Cabrankengine/Core/Application.h>
-#include <Cabrankengine/Core/Window.h>
 #include <imgui.h>
+#include <Cabrankengine/Core/Application.h>
+#include <Cabrankengine/Core/Logger.h>
+#include <Cabrankengine/Core/Window.h>
 
 using namespace cabrankengine;
 
