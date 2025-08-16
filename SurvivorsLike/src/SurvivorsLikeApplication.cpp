@@ -13,6 +13,7 @@
 #include "CollisionSystem.h"
 #include "ScoreSystem.h"
 #include "RenderSystem.h"
+#include "AudioSystem.h"
 
 namespace survivors_like {
 
@@ -32,7 +33,11 @@ namespace survivors_like {
 			pushLayer(new CameraSystem(m_EntityManager));
 			pushLayer(new CollisionSystem(m_EntityManager));
 			pushLayer(new ScoreSystem(m_EntityManager));
-			pushLayer(new RenderSystem(m_EntityManager));			
+			pushLayer(new RenderSystem(m_EntityManager));
+
+			// Initialize the audio system
+			AudioSystem::init();
+			AudioSystem::playSound("assets/sounds/breakout.mp3", true);
 		}
 
 		~SurvivorsLike() {};
