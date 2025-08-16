@@ -13,5 +13,6 @@ namespace survivors_like {
         
         private:            
             cabrankengine::Ref<cabrankengine::EntityManager> m_EntityManager;
+            cabrankengine::Ref<cabrankengine::Entity> m_PlayerEntity;
     };
 }

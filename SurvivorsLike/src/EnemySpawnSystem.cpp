@@ -23,6 +23,8 @@ namespace survivors_like {
     };
 
     void EnemySpawnSystem::onUpdate(Timestep delta) {
+        if (!m_PlayerEntity->isActive()) return;
+
         enemySpawnerCounter++;
 		if (enemySpawnerCounter % 60 == 0) spawnEnemy();
     };

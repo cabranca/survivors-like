@@ -34,6 +34,8 @@ namespace survivors_like {
 		implementado en el engine.
 	*/
 	void CollisionSystem::onUpdate(Timestep delta) {
+        if (!m_PlayerEntity->isActive()) return;
+		
 		std::vector<Ref<Entity>> enemies;
 		std::vector<Ref<Entity>> bullets;
 
