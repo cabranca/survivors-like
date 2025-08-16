@@ -20,3 +20,4 @@ GenerateFiles.bat
 imgui.ini
 compile_commands.json
 /.cache
+CabrankengineProfile*
