@@ -37,8 +37,6 @@ namespace survivors_like {
             0.f
         );
 
-        CE_INFO("Spawning enemy at {0} {1}", spawnPosition.x, spawnPosition.y);
-
         auto enemy = m_EntityManager->addEntity();
         enemy->addComponent<CEnemy>();
         enemy->addComponent<CTransform>(spawnPosition, glm::vec3(), glm::vec3(50.f));
