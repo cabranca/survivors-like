@@ -1,8 +1,6 @@
 #include "CameraSystem.h"
 
 #include <Cabrankengine/Core/Logger.h>
-#include <Cabrankengine/Core/Timestep.h>
-#include <Cabrankengine/ECS/Components.hpp>
 
 using namespace cabrankengine;
 
