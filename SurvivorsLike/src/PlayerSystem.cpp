@@ -27,6 +27,8 @@ namespace survivors_like {
 	}
 
 	void PlayerSystem::onUpdate(Timestep delta) {
+		if (!m_PlayerEntity->isActive()) return;
+
 		auto& velocity = m_PlayerEntity->getComponent<CLinearVelocity>();
 		velocity.direction = glm::vec3(0.f); // Reset direction each frame
 		if (Input::isKeyPressed(Key::W))
