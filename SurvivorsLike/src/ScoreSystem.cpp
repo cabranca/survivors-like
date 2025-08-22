@@ -10,6 +10,8 @@ using namespace cabrankengine;
 
 namespace survivors_like {
 
+	extern bool isPaused;
+
 	ScoreSystem::ScoreSystem(const Ref<EntityManager>& entityManager)
 		: Layer("ScoreSystem"), m_EntityManager(entityManager) {
 		CE_INFO("Creating Score System");
@@ -27,13 +29,14 @@ namespace survivors_like {
 	}
 
 	void ScoreSystem::onUpdate(cabrankengine::Timestep delta) {
-		auto& scoreComponent = m_ScoreLabel->getComponent<CScore>();
+		if (isPaused) return;
 
 		if (Input::isKeyPressed(Key::R)) {
 			clearScore();
 			return;
         }
 
+		auto& scoreComponent = m_ScoreLabel->getComponent<CScore>();
 		for (const auto& entity : m_EntityManager->getEntities()) {
 			if (entity->hasComponent<CEnemy>() && !entity->isActive()) {
 				scoreComponent.value++;

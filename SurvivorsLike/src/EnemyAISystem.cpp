@@ -7,6 +7,8 @@ using namespace cabrankengine;
 
 namespace survivors_like {
 
+    extern bool isPaused;
+
     EnemyAISystem::EnemyAISystem(const Ref<EntityManager>& entityManager)
         : Layer ("EnemyAISystem"), m_EntityManager(entityManager) {
         CE_INFO("Creating EnemyAISystem");
@@ -19,7 +21,7 @@ namespace survivors_like {
     }
 
     void EnemyAISystem::onUpdate(Timestep delta) {
-        if (!m_PlayerEntity->isActive()) return;
+        if (isPaused || !m_PlayerEntity->isActive()) return;
         
         const glm::vec3& playerPosition = m_PlayerEntity->getComponent<CTransform>().position;
 

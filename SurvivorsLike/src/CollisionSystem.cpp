@@ -7,6 +7,8 @@ using namespace cabrankengine;
 
 namespace survivors_like {
 
+	extern bool isPaused;
+
 	CollisionSystem::CollisionSystem(const Ref<EntityManager>& entityManager)
 		: Layer("CollisionSystem"), m_EntityManager(entityManager) {
 		CE_INFO("Creating Collision System");
@@ -34,7 +36,7 @@ namespace survivors_like {
 		implementado en el engine.
 	*/
 	void CollisionSystem::onUpdate(Timestep delta) {
-        if (!m_PlayerEntity->isActive()) return;
+        if (isPaused || !m_PlayerEntity->isActive()) return;
 		
 		std::vector<Ref<Entity>> enemies;
 		std::vector<Ref<Entity>> bullets;
@@ -58,7 +60,7 @@ namespace survivors_like {
 				}
 			}
 			if (isColliding(enemy, m_PlayerEntity)) {
-				m_PlayerEntity->destroy(); // TODO: Handle player death
+				isPaused = true;
 			}
 		}
 	}

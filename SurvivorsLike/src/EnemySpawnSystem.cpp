@@ -13,6 +13,9 @@ using namespace cabrankengine;
 static int enemySpawnerCounter = 0;
 
 namespace survivors_like {
+
+    extern bool isPaused;
+
     EnemySpawnSystem::EnemySpawnSystem(const Ref<cabrankengine::EntityManager>& entityManager)
     : Layer("EnemySpawnSystem"), m_EntityManager(entityManager) {
 
@@ -27,7 +30,7 @@ namespace survivors_like {
             return;
         }
 
-        if (!m_PlayerEntity->isActive()) return;
+        if (isPaused || !m_PlayerEntity->isActive()) return;
 
         enemySpawnerCounter++;
 		if (enemySpawnerCounter % 60 == 0) spawnEnemy();

@@ -7,6 +7,9 @@
 using namespace cabrankengine;
 
 namespace survivors_like {
+
+    extern bool isPaused;
+
     AimSystem::AimSystem(const Ref<EntityManager>& entityManager)
     : Layer("AimSystem"), m_EntityManager(entityManager){
         CE_INFO("Creating AimSystem");
@@ -20,7 +23,7 @@ namespace survivors_like {
     };
 
     void AimSystem::onUpdate(Timestep delta) {
-        if (!m_PlayerEntity->isActive()) return;
+        if (isPaused || !m_PlayerEntity->isActive()) return;
 
         updateCrosshairPosition();
     }

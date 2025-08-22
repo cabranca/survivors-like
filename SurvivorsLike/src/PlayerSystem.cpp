@@ -10,6 +10,8 @@ using namespace glm;
 
 namespace survivors_like {
 
+	extern bool isPaused;
+
 	PlayerSystem::PlayerSystem(const Ref<EntityManager>& entityManager) 
 		: Layer("PlayerSystem") {
 		CE_INFO("Creating PlayerSystem");
@@ -28,11 +30,12 @@ namespace survivors_like {
 
 	void PlayerSystem::onUpdate(Timestep delta) {
         if (Input::isKeyPressed(Key::R)) {
+			isPaused = false;
             resetPlayer();
             return;
         }
 
-		if (!m_PlayerEntity->isActive()) return;
+		if (isPaused || !m_PlayerEntity->isActive()) return;
 
 		auto& velocity = m_PlayerEntity->getComponent<CLinearVelocity>();
 		velocity.direction = glm::vec3(0.f); // Reset direction each frame

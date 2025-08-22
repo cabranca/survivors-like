@@ -45,6 +45,8 @@ namespace survivors_like {
 	private:
 		cabrankengine::Ref<cabrankengine::EntityManager> m_EntityManager;
 	};
+
+	bool isPaused = false;
 }
 
 cabrankengine::Application* cabrankengine::createApplication() {

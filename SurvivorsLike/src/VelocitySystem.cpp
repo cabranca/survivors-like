@@ -5,6 +5,8 @@
 using namespace cabrankengine;
 
 namespace survivors_like {
+
+    extern bool isPaused;
     
     VelocitySystem::VelocitySystem(const Ref<cabrankengine::EntityManager>& entityManager)
         : Layer ("VelocitySystem") {
@@ -17,7 +19,7 @@ namespace survivors_like {
     }
 
     void VelocitySystem::onUpdate(cabrankengine::Timestep delta) {
-        if (!m_PlayerEntity->isActive()) return;
+        if (isPaused || !m_PlayerEntity->isActive()) return;
 
         for (const EntPtr& entity : m_EntityManager->getEntities()) {
             if (entity->hasComponent<CLinearVelocity>() && entity-> hasComponent<CTransform>()) {

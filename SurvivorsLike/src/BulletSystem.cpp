@@ -8,6 +8,9 @@ using namespace cabrankengine;
 static int bulletSpawnerCounter = 0;
 
 namespace survivors_like {
+
+    extern bool isPaused;
+
     BulletSystem::BulletSystem(const Ref<EntityManager>& entityManager)
     : Layer("BulletSystem"), m_EntityManager(entityManager){
         CE_INFO("Creating BulletSystem");
@@ -26,7 +29,7 @@ namespace survivors_like {
             return;
         }
 
-        if (!m_PlayerEntity->isActive()) return;
+        if (isPaused || !m_PlayerEntity->isActive()) return;
 
         clearDistantBullets();
 
