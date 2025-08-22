@@ -27,6 +27,11 @@ namespace survivors_like {
 	}
 
 	void PlayerSystem::onUpdate(Timestep delta) {
+        if (Input::isKeyPressed(Key::R)) {
+            resetPlayer();
+            return;
+        }
+
 		if (!m_PlayerEntity->isActive()) return;
 
 		auto& velocity = m_PlayerEntity->getComponent<CLinearVelocity>();
@@ -51,5 +56,10 @@ namespace survivors_like {
 		ImGui::InputFloat("Player speed", &velocity.speed, 50.f);
 
 		ImGui::End();
+	}
+
+	void PlayerSystem::resetPlayer() {
+		m_PlayerEntity->getComponent<CTransform>().position = glm::vec3();
+		m_PlayerEntity->getComponent<CTransform>().rotation = glm::vec3();
 	}
 }

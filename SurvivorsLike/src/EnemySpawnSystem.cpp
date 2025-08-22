@@ -1,6 +1,7 @@
 #include "EnemySpawnSystem.h"
 
 #include <random>
+#include "Cabrankengine/Core/Input.h"
 #include <Cabrankengine/Core/Logger.h>
 
 constexpr float PI = 3.14159265358979323846f; // Define PI constant if not available
@@ -21,11 +22,22 @@ namespace survivors_like {
     };
 
     void EnemySpawnSystem::onUpdate(Timestep delta) {
+        if (Input::isKeyPressed(Key::R)) {
+            clearEnemies();
+            return;
+        }
+
         if (!m_PlayerEntity->isActive()) return;
 
         enemySpawnerCounter++;
 		if (enemySpawnerCounter % 60 == 0) spawnEnemy();
     };
+
+    void EnemySpawnSystem::clearEnemies() {
+        for (const EntPtr& entity : m_EntityManager->getEntities()) {
+            if (entity->hasComponent<CEnemy>()) entity->destroy();
+        }
+    }
 
     void EnemySpawnSystem::spawnEnemy() {
         const glm::vec3 playerPosition = m_PlayerEntity->getComponent<CTransform>().position;

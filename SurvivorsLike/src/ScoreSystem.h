@@ -12,6 +12,8 @@ namespace survivors_like {
 			void onImGuiRender() override;
 
 		private:
+			void clearScore();
+
 			cabrankengine::Ref<cabrankengine::EntityManager> m_EntityManager;
 			cabrankengine::Ref<cabrankengine::Entity> m_ScoreLabel;
 	};

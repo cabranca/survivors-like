@@ -16,6 +16,8 @@ namespace survivors_like {
 		virtual void onImGuiRender() override;
 
 	private:
+		void resetPlayer();
+		
 		cabrankengine::Ref<cabrankengine::Entity> m_PlayerEntity; // Player entity to be controlled by this system
 	};
 }

@@ -21,14 +21,37 @@ namespace survivors_like {
     };
 
     void BulletSystem::onUpdate(Timestep delta) {
+        if (Input::isKeyPressed(Key::R)) {
+            clearAllBullets();
+            return;
+        }
+
         if (!m_PlayerEntity->isActive()) return;
 
-        cleanBullets();
+        clearDistantBullets();
 
         bulletSpawnerCounter++;
 		if (bulletSpawnerCounter % 30 == 0) spawnBullet();
 
     };
+
+    void BulletSystem::clearAllBullets() {
+        for (const EntPtr& entity : m_EntityManager->getEntities()) {
+            if (entity->hasComponent<CBullet>()) {
+                entity->destroy();
+            }
+        }
+    }
+
+    void BulletSystem::clearDistantBullets() {
+        for (const EntPtr& entity : m_EntityManager->getEntities()) {
+            if (!entity->hasComponent<CBullet>()) continue;
+
+            if (glm::distance(entity->getComponent<CTransform>().position, m_PlayerEntity->getComponent<CTransform>().position) > 1000.0f) {
+                entity->destroy();
+            }
+        }
+    }
 
     void BulletSystem::spawnBullet() {
         const glm::vec3 playerPosition = m_PlayerEntity->getComponent<CTransform>().position;
@@ -41,14 +64,4 @@ namespace survivors_like {
         bullet->addComponent<CCollisionBox>(glm::vec3(10.f));
         bullet->addComponent<CColor>(glm::vec4(1.f, 1.f, 1.0f, 1.f));
     };
-
-    void BulletSystem::cleanBullets() {
-        for (const EntPtr& entity : m_EntityManager->getEntities()) {
-            if (!entity->hasComponent<CBullet>()) continue;
-
-            if (glm::distance(entity->getComponent<CTransform>().position, m_PlayerEntity->getComponent<CTransform>().position) > 1000.0f) {
-                entity->destroy();
-            }
-        }
-    }
 }

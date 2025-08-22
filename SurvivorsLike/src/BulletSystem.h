@@ -12,8 +12,9 @@ namespace survivors_like {
 			virtual void onUpdate(cabrankengine::Timestep delta) override;
 
 		private:
+			void clearAllBullets();
+            void clearDistantBullets();
 			void spawnBullet();
-            void cleanBullets();
 
 			cabrankengine::Ref<cabrankengine::EntityManager> m_EntityManager;
 			cabrankengine::Ref<cabrankengine::Entity> m_PlayerEntity;

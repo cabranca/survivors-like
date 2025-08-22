@@ -2,6 +2,7 @@
 
 #include <imgui.h>
 #include <Cabrankengine/Core/Application.h>
+#include <Cabrankengine/Core/Input.h>
 #include <Cabrankengine/Core/Logger.h>
 #include <Cabrankengine/Core/Window.h>
 
@@ -27,6 +28,12 @@ namespace survivors_like {
 
 	void ScoreSystem::onUpdate(cabrankengine::Timestep delta) {
 		auto& scoreComponent = m_ScoreLabel->getComponent<CScore>();
+
+		if (Input::isKeyPressed(Key::R)) {
+			clearScore();
+			return;
+        }
+
 		for (const auto& entity : m_EntityManager->getEntities()) {
 			if (entity->hasComponent<CEnemy>() && !entity->isActive()) {
 				scoreComponent.value++;
@@ -43,5 +50,9 @@ namespace survivors_like {
 		ImGui::GetForegroundDrawList()->AddText(
 			scoreText.font, scoreText.size, ImVec2(pos.x + scoreText.position.x, pos.y + scoreText.position.y),
 			IM_COL32(scoreText.color.r, scoreText.color.g, scoreText.color.b, scoreText.color.a), scoreStr.c_str());
+	}
+
+	void ScoreSystem::clearScore() {
+		m_ScoreLabel->getComponent<CScore>().value = 0;
 	}
 }

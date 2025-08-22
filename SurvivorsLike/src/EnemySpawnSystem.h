@@ -10,6 +10,7 @@ namespace survivors_like {
 
 			virtual void onUpdate(cabrankengine::Timestep delta) override;
         private:
+            void clearEnemies();
             void spawnEnemy();
 
             cabrankengine::Ref<cabrankengine::EntityManager> m_EntityManager;
