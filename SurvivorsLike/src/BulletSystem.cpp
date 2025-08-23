@@ -2,6 +2,7 @@
 
 #include <Cabrankengine/Core/Input.h>
 #include <Cabrankengine/Core/Logger.h>
+#include "AudioSystem.h"
 
 using namespace cabrankengine;
 
@@ -66,5 +67,7 @@ namespace survivors_like {
         bullet->addComponent<CLinearVelocity>(glm::vec3(glm::normalize(aimPosition - playerPosition)), 150.f);
         bullet->addComponent<CCollisionBox>(glm::vec3(10.f));
         bullet->addComponent<CColor>(glm::vec4(1.f, 1.f, 1.0f, 1.f));
+        bullet->addComponent<CAudio2D>("assets/sounds/laserfire01.ogg");
+        AudioSystem::playSound(bullet->getComponent<CAudio2D>());
     };
 }

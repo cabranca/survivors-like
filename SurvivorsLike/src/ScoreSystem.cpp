@@ -5,6 +5,7 @@
 #include <Cabrankengine/Core/Input.h>
 #include <Cabrankengine/Core/Logger.h>
 #include <Cabrankengine/Core/Window.h>
+#include "AudioSystem.h"
 
 using namespace cabrankengine;
 
@@ -40,6 +41,11 @@ namespace survivors_like {
 		for (const auto& entity : m_EntityManager->getEntities()) {
 			if (entity->hasComponent<CEnemy>() && !entity->isActive()) {
 				scoreComponent.value++;
+				if (entity->hasComponent<CAudio2D>()) {
+					auto& audioComponent = entity->getComponent<CAudio2D>();
+					AudioSystem::playSound2D(audioComponent, entity->getComponent<CTransform>().position);
+					entity->removeComponent<CAudio2D>();
+				}
 			}
 		}
 	}

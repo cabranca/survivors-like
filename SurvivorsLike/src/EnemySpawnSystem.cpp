@@ -58,5 +58,6 @@ namespace survivors_like {
         enemy->addComponent<CLinearVelocity>(glm::vec3(0.f), 100.f);
         enemy->addComponent<CCollisionBox>(glm::vec3(50.f));
         enemy->addComponent<CColor>(glm::vec4(0.f, 0.f, 1.0f, 1.f));
+        enemy->addComponent<CAudio2D>("assets/sounds/sfx_hurt.ogg");
     };
 }

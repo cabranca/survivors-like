@@ -37,7 +37,7 @@ namespace survivors_like {
 
 			// Initialize the audio system
 			AudioSystem::init();
-			AudioSystem::playSound("assets/sounds/breakout.mp3", true);
+			AudioSystem::playSound(cabrankengine::CAudio2D("assets/sounds/breakout.mp3", true));
 		}
 
 		~SurvivorsLike() {};
