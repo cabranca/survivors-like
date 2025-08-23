@@ -1,5 +1,6 @@
 #pragma once
 
+#include <string>
 #include <Cabrankengine/Renderer/OrthographicCamera.h>
 #include <glm/glm.hpp>
 #include <imgui.h>
@@ -100,5 +101,14 @@ namespace cabrankengine
 
 			CScore() : value(0) {}
 			CScore(int v) : value(v) {}
+	};
+
+	class CAudio2D : public Component {
+		public:
+			std::string_view filePath;
+			bool looped;
+
+			CAudio2D() : filePath(), looped(false) {}
+			CAudio2D(std::string_view f, bool l = false) : filePath(f), looped(l) {}
 	};
 }

@@ -16,7 +16,8 @@ namespace cabrankengine
 		CMouseAim,
 		CColor,
 		CText,
-		CScore
+		CScore,
+		CAudio2D
 	> ComponentTuple;
 
 	class Entity
