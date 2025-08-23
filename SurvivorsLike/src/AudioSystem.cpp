@@ -15,7 +15,14 @@ namespace survivors_like {
 		}
 	}
 
-	void AudioSystem::playSound(const char* soundFile, bool loop) {
-		s_SoundEngine->play2D(soundFile, loop);
+	void AudioSystem::playSound(const CAudio2D& cAudio2D) {
+		s_SoundEngine->play2D(cAudio2D.filePath.data(), cAudio2D.looped);
+	}
+
+	void AudioSystem::playSound2D(const CAudio2D& cAudio2D, const glm::vec3& position) {
+		auto sound = s_SoundEngine->play2D(cAudio2D.filePath.data(), cAudio2D.looped, false, true);
+		if (!sound) 
+			return;
+		sound->setPosition(irrklang::vec3d<float>(position.x, position.y, position.z));
 	}
 }
